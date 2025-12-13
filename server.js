@@ -10,12 +10,17 @@ dotenv.config();
 const app = express();
 
 // app.use(cors());
-app.use(
-  cors({
-    origin: process.env.FRONTEND_URL || "*",
-    credentials: true,
-  })
-);
+const corsOptions = {
+  origin: [
+    "https://spread-frontend-deploy-krta.vercel.app", // 🔴 YOUR Vercel URL
+    "https://*.vercel.app", // All previews
+    "http://localhost:3000", // Local dev
+  ],
+  credentials: true,
+  methods: ["GET", "POST", "PUT", "DELETE", "PATCH"],
+};
+
+app.use(cors(corsOptions));
 app.use(express.json());
 
 connectDB();
